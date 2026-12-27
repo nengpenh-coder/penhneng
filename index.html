@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>PENH NENG</title>
+<link rel="preconnect" href="https://script.google.com">
+<link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Siemreap&family=Inter:wght@400;700;800&display=swap" rel="stylesheet">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root { --ink: #0d0a4d; --soft: #3b3766; --grad: linear-gradient(180deg,#5c00ee 0%,#4a00d8 38%,#1a00c0 68%,#0000a4 84%,#00014d 100%); }
+* { box-sizing: border-box; margin: 0; -webkit-tap-highlight-color: transparent; }
+html { background: #e7e2fb; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; overscroll-behavior: none; }
+body { font: 400 17px/1.7 "Siemreap", "Inter", "Khmer OS Siemreap", sans-serif; color: var(--ink); min-height: 100vh; min-height: 100dvh; padding: 12px 12px 28px; overflow-x: hidden; touch-action: pan-y pinch-zoom; }
+.bg { position: fixed; inset: 0; z-index: -1; background: radial-gradient(70% 30% at 100% 22%,#dccfff 0,transparent 100%),radial-gradient(70% 34% at 0 46%,#b9abf5 0,transparent 100%),radial-gradient(70% 28% at 100% 74%,#c3b8f7 0,transparent 100%),radial-gradient(70% 26% at 0 100%,#d5d0ff 0,transparent 100%),linear-gradient(180deg,#f3f0fe,#e7e2fb); }
+main { max-width: 480px; margin: 0 auto; }
+#main { display: grid; grid-template-columns: minmax(0,1fr); gap: 12px; }
+.glass { background: rgba(255,255,255,.62); -webkit-backdrop-filter: blur(18px) saturate(1.5); backdrop-filter: blur(18px) saturate(1.5); border: 1px solid rgba(255,255,255,.85); border-radius: 20px; box-shadow: 0 14px 30px -20px rgba(40,10,140,.5), inset 0 1px 0 #fff; padding: 16px; }
+.who { display: flex; justify-content: space-between; align-items: center; gap: 12px; color: #fff; border: 0; background: radial-gradient(circle at 100% 0,rgba(170,95,255,.5),rgba(170,95,255,0) 55%), var(--grad); box-shadow: 0 14px 28px -14px rgba(18,0,95,.7), inset 0 1px 0 rgba(255,255,255,.35); }
+.who div:first-child { min-width: 0; }
+.who h1 { font-size: 21px; font-weight: 700; line-height: 1.6; overflow-wrap: anywhere; }
+.who p { font-size: 15.5px; color: rgba(255,255,255,.9); }
+.time { flex: none; min-width: 78px; text-align: center; padding: 6px 12px; border-radius: 14px; background: rgba(255,255,255,.18); border: 1px solid rgba(255,255,255,.38); color: #f7dc9c; font: 700 20px/1.4 "Inter", Arial, sans-serif; font-variant-numeric: tabular-nums; }
+.time.low { background: #b3261e; color: #fff; }
+.pay { text-align: center; }
+.total { font-size: 36px; font-weight: 700; line-height: 1.4; color: #2f00c9; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.khr { font-size: 20px; font-weight: 700; color: #2f00c9; }
+.rate { font-size: 17px; font-weight: 400; color: var(--soft); white-space: nowrap; }
+.hint { font-size: 16px; color: var(--soft); }
+.btns { display: flex; gap: 10px; margin-top: 14px; }
+.btns a, .btns button, form button { flex: 1; min-width: 0; min-height: 52px; padding: 6px 10px; border-radius: 15px; border: 0; font: inherit; font-size: 17px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; text-align: center; text-decoration: none; background: var(--grad); color: #fff; box-shadow: 0 12px 22px -10px rgba(18,0,95,.85), inset 0 1px 0 rgba(255,255,255,.35); }
+.btns #copy { background: rgba(255,255,255,.8); color: #2f00c9; border: 1.5px solid rgba(47,0,201,.38); box-shadow: none; }
+.btns a:active, .btns button:active, form button:active { transform: scale(.985); }
+a:focus-visible, button:focus-visible { outline: 3px solid #8a5cff; outline-offset: 2px; }
+button:disabled { opacity: .7; }
+h2 { font-size: 18px; font-weight: 700; line-height: 1.6; }
+.row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 9px 0; border-top: 1px solid rgba(74,50,190,.25); }
+.row:first-child { border-top: 0; padding-top: 0; }
+.row:last-child { padding-bottom: 0; }
+.row div { min-width: 0; }
+.row b { font-size: 17px; }
+.row small { display: block; font-size: 15.5px; color: var(--soft); }
+.row strong { flex: none; font-size: 18px; font-variant-numeric: tabular-nums; }
+.row.bad strong { color: #b3261e; }
+.row.good strong { color: #0a6b45; }
+.list { width: 100%; border-collapse: collapse; margin-top: 6px; font-variant-numeric: tabular-nums; }
+.list th { font-size: 15.5px; font-weight: 400; color: var(--soft); text-align: center; padding: 4px 2px; }
+.list td { padding: 8px 2px; border-top: 1px solid rgba(74,50,190,.25); text-align: center; }
+.list th:last-child, .list td:last-child { text-align: right; font-weight: 700; }
+.list th:last-child { font-weight: 400; }
+.more { text-align: center; padding-top: 8px; }
+form label { display: block; font-size: 16px; color: var(--soft); margin-bottom: 4px; }
+form input { display: block; width: 100%; min-width: 0; height: 56px; padding: 0 16px; border-radius: 15px; border: 1.5px solid rgba(74,50,190,.3); background: rgba(255,255,255,.8); color: var(--ink); font: 700 22px/1.4 "Inter", Arial, sans-serif; text-transform: uppercase; }
+form input::placeholder { color: #8d88b3; font: 400 18px "Siemreap", "Khmer OS Siemreap", sans-serif; text-transform: none; }
+form input:focus { outline: none; border-color: #2f00c9; background: #fff; box-shadow: 0 0 0 4px rgba(47,0,201,.18); }
+form button { width: 100%; margin-top: 14px; }
+#err { color: #b3261e; font-size: 16px; margin-top: 8px; }
+#err:empty { display: none; }
+.end, .fin { text-align: center; padding: 34px 20px; }
+.end h2, .fin h2 { margin: 6px 0; }
+.end span, .fin span { font-size: 40px; }
+
+/* មួយអេក្រង់ មិន Scroll */
+.one { position: fixed; inset: 0; width: 100%; max-width: 480px; margin: 0 auto; padding: 12px 12px calc(12px + env(safe-area-inset-bottom, 0px)); display: flex; flex-direction: column; gap: 12px; overflow: hidden; touch-action: none; }
+.one .who { flex: none; padding: 10px 16px; }
+.one .who h1 { line-height: 1.5; }
+.one .who p { line-height: 1.4; }
+.one .pay { flex: 1 1 0; min-height: 0; max-height: 720px; display: flex; flex-direction: column; padding: 12px 16px 16px; }
+.one .pay > * { flex: none; }
+.one .total { font-family: "Inter", "Siemreap", "Khmer OS Siemreap", sans-serif; font-weight: 800; font-size: min(44px, 11.5vw); line-height: 1.3; letter-spacing: -.5px; }
+.one .khr { line-height: 1.5; }
+.one .pay .qr { flex: 1 1 0; min-height: 0; margin: 10px 0 0; display: flex; align-items: center; justify-content: center; }
+.one .qr img { max-width: 100%; max-height: 100%; border-radius: 14px; box-shadow: 0 12px 26px -18px rgba(40,10,140,.7); }
+.one .btns { margin-top: 12px; }
+.tags { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 4px; }
+.tags span { padding: 2px 12px; border-radius: 99px; font-size: 15px; line-height: 1.6; }
+.tags .bad { color: #b3261e; background: rgba(179,38,30,.1); }
+.tags .good { color: #0a6b45; background: rgba(10,107,69,.1); }
+.mid { justify-content: center; }
+.one .fin span { display: block; font-size: 64px; line-height: 1.3; }
+.one .fin h2 { font-size: 22px; }
+.one .fin p { font-size: 18px; }
+
+/* កំពុងផ្ទុក */
+.load { align-items: center; gap: 14px; color: var(--soft); }
+.load i { width: 44px; height: 44px; border-radius: 50%; border: 4px solid rgba(47,0,201,.18); border-top-color: #2f00c9; animation: spin .8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .load i { animation-duration: 3s; } }
+</style>
+</head>
+<body>
+<div class="bg"></div>
+<main><div id="main"><div class="one mid load" role="status"><i></i><p>កំពុងបើក...</p></div></div></main>
+<script>
+(function () {
+  // ទំព័រនេះមានតែរូបរាង។ ទិន្នន័យទាំងអស់មកពី Google Sheet តាម Link ប្រើម្ដង
+  var API = "https://script.google.com/macros/s/AKfycbwWpIQxS3kxM77lLfFF0Hbs1J5Th5RizyCFwG90YWRAJEu_jUp04QEOowWbLqlyVmcQ/exec";
+  var ENDED = '<section class="glass end"><span>⏳</span><h2>Link នេះលែងប្រើបានហើយ</h2>' +
+    '<p>អាចផុតកំណត់ ឬបានបង់រួច។ សូមកុំបង់តាម QR ចាស់។ សូមវាយ /payment ឬ /balance ក្នុង Telegram ម្ដងទៀត។</p></section>';
+  var tg = window.Telegram && window.Telegram.WebApp;
+  var inTelegram = !!(tg && tg.initData);
+  var main = document.getElementById("main");
+  var HOME = '<section class="glass end"><h2>PENH NENG</h2><p>សូមវាយ /payment ឬ /balance ក្នុង Chat ជាមួយ Bot</p></section>';
+  var params = new URLSearchParams(location.search);
+  var start = (inTelegram && tg.initDataUnsafe.start_param) || "";
+  var token = params.get("t") || start;
+  // f + លេខសម្ងាត់ = ទម្រង់ /new /edit /delete
+  var key = params.get("k") || (/^f[a-f0-9]{32}$/.test(start) ? start.slice(1) : "");
+  var endAt = 0, live = false, busy = 0;
+
+  if (inTelegram) {
+    tg.ready();
+    tg.expand();
+    try { tg.setHeaderColor("#e7e2fb"); tg.setBackgroundColor("#e7e2fb"); } catch (e) {}
+    try { tg.disableVerticalSwipes(); } catch (e) {}
+  }
+
+  function api(action, data, ms) {
+    var body = { api: action, t: token };
+    for (var k in data || {}) body[k] = data[k];
+    var stop = new AbortController();
+    var wait = setTimeout(function () { stop.abort(); }, ms || 25000);
+    return fetch(API, { method: "POST", body: JSON.stringify(body), signal: stop.signal })
+      .then(function (r) { return r.json(); })
+      .then(function (r) { if (r.error) throw new Error("api"); return r; })
+      .finally(function () { clearTimeout(wait); });
+  }
+
+  // ទម្រង់របស់ Owner/Admin ហៅ google.script.run ដូចនៅលើ Google ដែរ
+  function runner(ok, bad) {
+    return new Proxy({}, { get: function (_, name) {
+      if (name === "withSuccessHandler") return function (f) { return runner(f, bad); };
+      if (name === "withFailureHandler") return function (f) { return runner(ok, f); };
+      return function () {
+        api("run", { fn: name, args: [].slice.call(arguments) }, 180000).then(function (r) {
+          if (r.ok) { if (ok) ok(r.value); } else if (bad) bad(new Error(r.message));
+        }, function () { if (bad) bad(new Error("មានបញ្ហាភ្ជាប់។ សូមសាកម្ដងទៀត។")); });
+      };
+    } });
+  }
+  function openForm(key) {
+    var device = "";
+    window.google = { script: { run: runner(), host: { close: function () { if (inTelegram) tg.close(); } } } };
+    window.showPage = function (html) {
+      var d = new DOMParser().parseFromString(html, "text/html"), run = [];
+      d.querySelectorAll("script").forEach(function (x) { run.push(x.textContent); x.remove(); });
+      document.querySelectorAll("head style").forEach(function (x) { x.remove(); });
+      d.querySelectorAll("head link, head style").forEach(function (x) { document.head.appendChild(document.importNode(x, true)); });
+      document.body.innerHTML = d.body.innerHTML;
+      run.forEach(function (t) { var x = document.createElement("script"); x.textContent = t; document.body.appendChild(x); });
+    };
+    try { device = localStorage.getItem("pn_device") || ""; } catch (e) {}
+    if (!/^[a-f0-9]{32}$/.test(device)) {
+      device = [].map.call(crypto.getRandomValues(new Uint8Array(16)), function (b) { return ("0" + b.toString(16)).slice(-2); }).join("");
+      try { localStorage.setItem("pn_device", device); } catch (e) {}
+    }
+    google.script.run.withSuccessHandler(window.showPage).withFailureHandler(function (e) {
+      main.innerHTML = '<div class="one mid"><section class="glass end"><h2></h2></section></div>';
+      main.querySelector("h2").textContent = e.message;
+    }).openNewCustomerForm(key, device);
+  }
+  if (key) { openForm(key); return; }
+
+  function show(html, seconds) {
+    main.innerHTML = html;
+    endAt = Date.now() + (seconds || 0) * 1000;
+    live = true;
+    window.scrollTo(0, 0);
+    tick();
+    if (document.getElementById("fin")) leave();
+  }
+  function finish() { live = false; main.innerHTML = ENDED; }
+  function leave() {
+    live = false;
+    if (inTelegram) setTimeout(function () { tg.close(); }, 2000);
+  }
+  function tick() {
+    var box = document.getElementById("time");
+    if (!live || !box) return;
+    var left = Math.max(0, Math.round((endAt - Date.now()) / 1000));
+    box.textContent = Math.floor(left / 60) + ":" + ("0" + (left % 60)).slice(-2);
+    box.className = left <= 60 ? "time low" : "time";
+    if (left === 0) finish();
+  }
+
+  // សួរថាបង់រួចឬនៅ រាល់ 4 វិនាទី
+  function check() {
+    if (!live || document.hidden || Date.now() < busy || !document.getElementById("copy")) return;
+    busy = Date.now() + 15000;
+    api("checkPaid").then(function (r) {
+      busy = 0;
+      if (r.paid && live) show(r.html, 0);
+    }).catch(function () { busy = 0; });
+  }
+
+  function load() {
+    api("page").then(function (r) {
+      if (r.ok) show(r.html, r.seconds); else finish();
+    }).catch(function () {
+      main.innerHTML = '<section class="glass end"><h2>មានបញ្ហាភ្ជាប់</h2><div class="btns"><button type="button" id="again">ម្ដងទៀត</button></div></section>';
+    });
+  }
+
+  document.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var go = document.getElementById("go"), err = document.getElementById("err");
+    function reset(text) { go.disabled = false; go.textContent = "បន្ត"; err.textContent = text; }
+    err.textContent = "";
+    go.disabled = true;
+    go.textContent = "កំពុងស្វែងរក...";
+    document.activeElement.blur();
+    api("openPayAccount", { acc: document.getElementById("acc").value }).then(function (r) {
+      if (r.ok) show(r.html, r.seconds);
+      else if (r.ended) finish();
+      else reset(r.message);
+    }).catch(function () { reset("មានបញ្ហាភ្ជាប់។ សូមចុច «បន្ត» ម្ដងទៀត។"); });
+  });
+
+  document.addEventListener("click", function (e) {
+    var btn = e.target;
+    if (btn.id === "again") { main.innerHTML = '<div class="one mid load" role="status"><i></i><p>កំពុងបើក...</p></div>'; load(); return; }
+    if (btn.id === "topay") {
+      var old = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = "កំពុងបើក...";
+      api("openPayAccount", { acc: btn.getAttribute("data-acc"), pay: true }).then(function (r) {
+        if (r.ok) show(r.html, r.seconds); else finish();
+      }).catch(function () { btn.disabled = false; btn.textContent = old; });
+      return;
+    }
+    if (btn.id !== "copy") return;
+    var value = document.getElementById("total").textContent.replace(/[^0-9.]/g, "");
+    var input = document.createElement("input");
+    input.value = value;
+    document.body.appendChild(input);
+    input.select();
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (err) {}
+    document.body.removeChild(input);
+    btn.textContent = ok ? "✓ ចម្លងរួច" : "ចម្លងមិនបាន";
+    setTimeout(function () { btn.textContent = "ចម្លងចំនួន"; }, 1800);
+  });
+
+  setInterval(tick, 1000);
+  setInterval(check, 4000);
+  document.addEventListener("visibilitychange", check);
+  if (/^[a-f0-9]{32}$/.test(token)) load(); else if (token) finish(); else main.innerHTML = HOME;
+})();
+</script>
+</body>
+</html>
