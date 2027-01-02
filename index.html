@@ -11,7 +11,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Siemreap&family=Inter:wght@400;700;800&display=swap" rel="stylesheet">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
-:root { --ink: #0d1c42; --soft: #3b4962; --grad: linear-gradient(180deg,#2f56a8 0%,#21428a 38%,#162e68 68%,#0f2250 84%,#081433 100%); }
+:root { --ink: #0d1c42; --soft: #3b4962; --navy: #162e68; }
 * { box-sizing: border-box; margin: 0; -webkit-tap-highlight-color: transparent; }
 html { background: #e7ecf6; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; overscroll-behavior: none; }
 body { font: 400 17px/1.7 "Siemreap", "Inter", "Khmer OS Siemreap", sans-serif; color: var(--ink); min-height: 100vh; min-height: 100dvh; padding: 12px 12px 28px; overflow-x: hidden; touch-action: pan-y pinch-zoom; }
@@ -19,7 +19,7 @@ body { font: 400 17px/1.7 "Siemreap", "Inter", "Khmer OS Siemreap", sans-serif; 
 main { max-width: 480px; margin: 0 auto; }
 #main { display: grid; grid-template-columns: minmax(0,1fr); gap: 12px; }
 .glass { background: rgba(255,255,255,.62); -webkit-backdrop-filter: blur(18px) saturate(1.5); backdrop-filter: blur(18px) saturate(1.5); border: 1px solid rgba(255,255,255,.85); border-radius: 20px; box-shadow: 0 14px 30px -20px rgba(35,63,115,.5), inset 0 1px 0 #fff; padding: 16px; }
-.who { display: flex; justify-content: space-between; align-items: center; gap: 12px; color: #fff; border: 0; background: radial-gradient(circle at 100% 0,rgba(125,160,225,.5),rgba(125,160,225,0) 55%), var(--grad); box-shadow: 0 14px 28px -14px rgba(9,22,56,.7), inset 0 1px 0 rgba(255,255,255,.35); }
+.who { display: flex; justify-content: space-between; align-items: center; gap: 12px; color: #fff; border: 0; background: var(--navy); box-shadow: none; }
 .who div:first-child { min-width: 0; }
 .who h1 { font-size: 21px; font-weight: 700; line-height: 1.6; overflow-wrap: anywhere; }
 .who p { font-size: 15.5px; color: rgba(255,255,255,.9); }
@@ -31,7 +31,7 @@ main { max-width: 480px; margin: 0 auto; }
 .rate { font-size: 17px; font-weight: 400; color: var(--soft); white-space: nowrap; }
 .hint { font-size: 16px; color: var(--soft); }
 .btns { display: flex; gap: 10px; margin-top: 14px; }
-.btns a, .btns button, form button { flex: 1; min-width: 0; min-height: 52px; padding: 6px 10px; border-radius: 15px; border: 0; font: inherit; font-size: 17px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; text-align: center; text-decoration: none; background: var(--grad); color: #fff; box-shadow: 0 12px 22px -10px rgba(9,22,56,.85), inset 0 1px 0 rgba(255,255,255,.35); }
+.btns a, .btns button, form button { flex: 1; min-width: 0; min-height: 52px; padding: 6px 10px; border-radius: 15px; border: 0; font: inherit; font-size: 17px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; text-align: center; text-decoration: none; background: var(--navy); color: #fff; box-shadow: none; }
 .btns #copy { background: rgba(255,255,255,.8); color: #162e68; border: 1.5px solid rgba(22,46,104,.38); box-shadow: none; }
 .btns a:active, .btns button:active, form button:active { transform: scale(.985); }
 a:focus-visible, button:focus-visible { outline: 3px solid #7b9ee0; outline-offset: 2px; }
@@ -53,7 +53,7 @@ h2 { font-size: 18px; font-weight: 700; line-height: 1.6; }
 .list th:last-child { font-weight: 400; }
 .more { text-align: center; padding-top: 8px; }
 form label { display: block; font-size: 16px; color: var(--soft); margin-bottom: 4px; }
-form input { display: block; width: 100%; min-width: 0; height: 56px; padding: 0 16px; border-radius: 15px; border: 1.5px solid rgba(77,107,163,.3); background: rgba(255,255,255,.8); color: var(--ink); font: 700 22px/1.4 "Inter", Arial, sans-serif; text-transform: uppercase; }
+form input { display: block; width: 100%; min-width: 0; height: 56px; padding: 0 16px; border-radius: 15px; border: 2px solid #7f93bd; background: #fff; color: var(--ink); font: 700 22px/1.4 "Inter", Arial, sans-serif; text-transform: uppercase; }
 form input::placeholder { color: #8b98b0; font: 400 18px "Siemreap", "Khmer OS Siemreap", sans-serif; text-transform: none; }
 form input:focus { outline: none; border-color: #162e68; background: #fff; box-shadow: 0 0 0 4px rgba(22,46,104,.18); }
 form button { width: 100%; margin-top: 14px; }
